@@ -4,6 +4,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 
 ## [Não lançado]
 
+## [2.3.0] - 2026-12-09
+
 ### Added
 
 - Prompts `auditoria-resiliencia` (interrupções e perda de dados), `auditoria-privacidade` (LGPD, não substitui parecer jurídico) e `revisao-codigo` (bugs, segurança e casos não tratados por escopo). Suportam auditoria e proposta.
