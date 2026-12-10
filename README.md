@@ -3,20 +3,71 @@
 [![npm version](https://img.shields.io/npm/v/@unificando/prompts.svg)](https://www.npmjs.com/package/@unificando/prompts)
 [![license](https://img.shields.io/npm/l/@unificando/prompts.svg)](./LICENSE)
 
-Biblioteca de prompts para auditoria, implementação, testes, segurança, conteúdo e SEO. Cada disciplina declara seus modos, entradas, saídas e dependências. Os prompts orientam agentes com acesso a código; quando uma ferramenta ou evidência não estiver disponível, a entrega deve explicitar a limitação.
+## O que é isso?
 
-## Uso
+Uma coleção de **prompts prontos** (instruções escritas com cuidado) para colar em um assistente de IA que trabalha no seu código, como Claude Code, Cursor ou Copilot. Em vez de escrever do zero "revise a segurança do meu projeto", você pega um prompt testado que diz à IA **o que olhar, como provar o que encontrou e o que não pode mexer**.
 
-Requer Node.js 18+. Para a versão publicada:
+Você não precisa saber programar para entender o resultado, mas precisa de um assistente de IA com acesso ao projeto. Este pacote **não executa nada sozinho**: ele só monta o texto do prompt.
+
+## Comece em 3 passos
+
+Requer [Node.js](https://nodejs.org) 18 ou mais novo.
 
 ```bash
+# 1. Veja os prompts disponíveis
 npx @unificando/prompts list
-npx @unificando/prompts get seo --copy
-npx @unificando/prompts get frontend --mode proposta --module performance --scope "src/Cart.tsx"
+
+# 2. Copie o que você escolheu (aqui, uma auditoria de segurança)
+npx @unificando/prompts get auditoria-seguranca --copy
+
+# 3. Cole no seu assistente de IA, dentro do projeto que quer analisar
+```
+
+Se a cópia automática falhar, o texto aparece na tela para você copiar à mão.
+
+## Qual prompt eu uso?
+
+| Eu quero... | Use |
+| --- | --- |
+| Saber se meu site/app é seguro | `auditoria-seguranca` |
+| Saber se o código está bem feito e onde estão os riscos | `auditoria-engenharia` |
+| Saber se a interface é fácil de usar | `auditoria-ux` |
+| Melhorar a tela (visual, acessibilidade, velocidade) | `frontend` |
+| Melhorar o servidor, banco de dados e APIs | `backend` |
+| Melhorar uma funcionalidade que passa pelos dois lados | `fullstack` |
+| Criar testes para o que já existe | `testes` |
+| Testar o app como um usuário real, do começo ao fim | `setup-e2e`, depois `testes-e2e` |
+| Fazer o Google encontrar meu site | `seo` |
+| Ser citado corretamente por ChatGPT, Gemini e similares | `seo-llm` |
+| Documentar o projeto (pasta `docs/`) | `documentacao` |
+| Ensinar a IA a trabalhar no meu projeto (arquivo `AGENTS.md`) | `agents` |
+| Corrigir só o texto (erros, tom), sem tocar na lógica | `revisao-copy` |
+| Reorganizar código grande aos poucos, sem quebrar | `refatoracao-faseada` |
+| Não sei por onde começar | `pipeline` (escolhe os prompts pelo seu objetivo) |
+
+A tabela completa, com o que cada um entrega, está em [Catálogo](#catálogo).
+
+## Palavras que aparecem por aqui
+
+- **Prompt**: o texto de instrução que você dá à IA.
+- **Agente**: a IA com acesso ao seu projeto, capaz de ler arquivos e rodar comandos.
+- **Modo**: o quanto a IA pode mexer. `auditoria` só analisa, `proposta` mostra as mudanças sem aplicar, `implementacao` aplica as mudanças.
+- **Módulo**: um pedaço opcional de um prompt (por exemplo, só "performance"). Escolher módulos deixa o texto menor.
+- **Escopo** (`--scope`): onde a IA deve olhar, como um arquivo ou uma pasta.
+- **Contrato comum**: regras que valem para todos os prompts, como "não invente, mostre a evidência" e "não faça commit sem eu pedir".
+- **E2E** (ponta a ponta): teste que abre o app de verdade e simula um usuário.
+- **SEO**: otimização para aparecer em buscadores.
+
+## Exemplos de uso
+
+Comece sempre pelo modo mais seguro: `auditoria` ou `proposta` não alteram nada no seu projeto.
+
+```bash
+npx @unificando/prompts get frontend --mode proposta --module performance --scope "src/Cart.tsx" --copy
 npx @unificando/prompts inspect frontend
 ```
 
-Para usar as alterações deste checkout antes da publicação:
+Para testar alterações deste repositório antes de publicar:
 
 ```bash
 node bin/cli.js list
@@ -25,13 +76,15 @@ node bin/cli.js get seo-llm --mode proposta --scope "identidade da página inici
 node bin/cli.js validate
 ```
 
+## Detalhes técnicos da CLI
+
 `get` entrega contrato comum, disciplina e módulos selecionados em um único texto. `--copy` copia esse mesmo conteúdo; se o clipboard falhar, o texto é impresso para cópia manual. `--scope` descreve o alvo, não verifica sua existência: o agente confirma isso no projeto de destino. A CLI compõe instruções; ela não executa o trabalho do agente.
 
 `list` informa módulos e modos padrão. `inspect <id>` entrega JSON com versão do pacote/prompt/contrato, modos, entradas, saídas, dependências e SHA-256 da definição completa. Esse hash inclui metadados e conteúdo de contrato/módulos; registre também opções selecionadas quando precisar reproduzir uma execução.
 
 A CLI rejeita opções, modos e módulos desconhecidos, seleções duplicadas e argumentos sem valor. Use IDs de módulos separados por vírgula, sem espaços. Modo aceita português com ou sem acento.
 
-## Modos
+## Modos (quanto a IA pode mexer)
 
 | Modo | Comportamento |
 | --- | --- |
