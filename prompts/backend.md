@@ -18,6 +18,7 @@ Identifique stack, versão, convenções, alvo e comandos disponíveis. Apresent
 - [erros](modules/erros.md)
 - [observabilidade-testes](modules/observabilidade-testes.md)
 - [contratos-api](modules/contratos-api.md)
+- [uploads](modules/uploads.md)
 
 {{MODULES}}
 

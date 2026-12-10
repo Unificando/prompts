@@ -59,7 +59,7 @@
     "file": "fullstack.md",
     "title": "Full-Stack (Next.js)",
     "description": "Fluxos Next.js entre UI e servidor: integração, segurança, performance, erros, framework e testes.",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "contractVersion": "2.1.0",
     "modes": [
       "auditoria",
@@ -106,6 +106,10 @@
       {
         "id": "observabilidade-testes",
         "file": "modules/observabilidade-testes.md"
+      },
+      {
+        "id": "uploads",
+        "file": "modules/uploads.md"
       }
     ]
   },
@@ -114,7 +118,7 @@
     "file": "backend.md",
     "title": "Backend (NestJS)",
     "description": "Backend NestJS por módulos: arquitetura, banco, segurança, performance, erros, testes e contratos.",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "contractVersion": "2.1.0",
     "modes": [
       "auditoria",
@@ -165,6 +169,10 @@
       {
         "id": "contratos-api",
         "file": "modules/contratos-api.md"
+      },
+      {
+        "id": "uploads",
+        "file": "modules/uploads.md"
       }
     ]
   },
@@ -371,7 +379,7 @@
     "file": "auditoria-seguranca.md",
     "title": "Auditoria de Segurança, LGPD e Deploy",
     "description": "Controles, privacidade, deploy e modelagem estática de abuso; sem exploração ativa.",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "contractVersion": "2.1.0",
     "modes": [
       "auditoria",
@@ -655,5 +663,98 @@
     ],
     "dependencies": [],
     "modules": []
+  },
+  {
+    "id": "auditoria-resiliencia",
+    "file": "auditoria-resiliencia.md",
+    "title": "Auditoria de Resiliência e Interrupções",
+    "description": "Perda de dados, duplicação de ações e estado após interrupções (pagamento, upload, sessão, foco, retorno tardio); auditoria ou proposta.",
+    "version": "2.3.0",
+    "contractVersion": "2.1.0",
+    "modes": [
+      "auditoria",
+      "proposta"
+    ],
+    "defaultMode": "auditoria",
+    "inputs": [
+      "objetivo",
+      "projeto",
+      "escopo",
+      "restricoes",
+      "evidencias"
+    ],
+    "outputs": [
+      "resultado",
+      "achados_com_evidencia",
+      "aplicado_ou_proposto",
+      "validacao",
+      "pendencias"
+    ],
+    "modules": [],
+    "dependencies": []
+  },
+  {
+    "id": "auditoria-privacidade",
+    "file": "auditoria-privacidade.md",
+    "title": "Auditoria de Privacidade e LGPD",
+    "description": "Inventário de dados pessoais e checklist de documentos, base legal, direitos do titular, incidente e descarte; não substitui parecer jurídico.",
+    "version": "2.3.0",
+    "contractVersion": "2.1.0",
+    "modes": [
+      "auditoria",
+      "proposta"
+    ],
+    "defaultMode": "auditoria",
+    "inputs": [
+      "objetivo",
+      "projeto",
+      "escopo",
+      "restricoes",
+      "evidencias"
+    ],
+    "outputs": [
+      "resultado",
+      "achados_com_evidencia",
+      "aplicado_ou_proposto",
+      "validacao",
+      "pendencias"
+    ],
+    "modules": [],
+    "dependencies": [
+      {
+        "id": "auditoria-seguranca",
+        "kind": "recommended",
+        "reason": "Reutilizar inventário de dados e controles técnicos já verificados."
+      }
+    ]
+  },
+  {
+    "id": "revisao-codigo",
+    "file": "revisao-codigo.md",
+    "title": "Revisão de Código por Escopo",
+    "description": "Bugs escondidos, falhas de segurança e casos não tratados num alvo delimitado, com correção linha a linha em proposta.",
+    "version": "2.3.0",
+    "contractVersion": "2.1.0",
+    "modes": [
+      "auditoria",
+      "proposta"
+    ],
+    "defaultMode": "auditoria",
+    "inputs": [
+      "objetivo",
+      "projeto",
+      "escopo",
+      "restricoes",
+      "evidencias"
+    ],
+    "outputs": [
+      "resultado",
+      "achados_com_evidencia",
+      "aplicado_ou_proposto",
+      "validacao",
+      "pendencias"
+    ],
+    "modules": [],
+    "dependencies": []
   }
 ]

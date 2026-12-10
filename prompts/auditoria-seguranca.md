@@ -26,6 +26,7 @@ Faça esta segunda passada no mesmo escopo, consolidando duplicatas por referên
 - Sessão: expiração, logout/invalidação, recuperação de senha, brute force, enumeração e troca de privilégio. Descreva pré-condição e caminho possível, sem executar ataques.
 - Banco: visibilidade entre usuários/tenants, políticas RLS quando existentes, funções privilegiadas, buckets e consultas administrativas. Confira contexto de execução, não apenas presença da política.
 - Input: SQL/NoSQL/command injection, traversal, desserialização, conteúdo de arquivos e URL controlada por usuário. Relacione origem, transformação e destino.
+- Uploads: verifique validação de conteúdo real, SVG ativo, arquivos compactados, dimensões, metadados, cotas e entrega isolada; o checklist completo está no módulo `uploads` (`get backend --module uploads`). Privacidade além deste prompt: `auditoria-privacidade`.
 - Custo: IA, upload, e-mail/SMS, jobs e endpoints caros; autenticação, quotas, deduplicação, tamanho e timeout. Quantifique somente com fonte/tarifa/medição disponível; sem isso, indique vetor e limite a verificar.
 
 ## Evidência e entrega

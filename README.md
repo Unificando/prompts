@@ -32,6 +32,10 @@ Se a cópia automática falhar, o texto aparece na tela para você copiar à mã
 | Saber se meu site/app é seguro | `auditoria-seguranca` |
 | Saber se o código está bem feito e onde estão os riscos | `auditoria-engenharia` |
 | Saber se a interface é fácil de usar | `auditoria-ux` |
+| Saber se o usuário perde dados ou paga duas vezes quando algo interrompe o uso | `auditoria-resiliencia` |
+| Saber se estou adequado à LGPD (privacidade) | `auditoria-privacidade` |
+| Achar bugs num arquivo ou funcionalidade específica | `revisao-codigo` |
+| Checar se o upload de arquivos é seguro | `backend` ou `fullstack` com `--module uploads` |
 | Melhorar a tela (visual, acessibilidade, velocidade) | `frontend` |
 | Melhorar o servidor, banco de dados e APIs | `backend` |
 | Melhorar uma funcionalidade que passa pelos dois lados | `fullstack` |
@@ -94,7 +98,7 @@ A CLI rejeita opções, modos e módulos desconhecidos, seleções duplicadas e 
 
 Autorizações já dadas valem durante a execução; não há pausa obrigatória a cada fase. Perguntas ficam para dados bloqueantes, decisões relevantes ou ações ainda não autorizadas. Commit, publicação, deploy e alterações de contas não estão implícitos.
 
-`auditoria-engenharia`, `auditoria-seguranca` e `auditoria-ux` suportam apenas auditoria e proposta. Segurança é análise estática, sem exploração ativa. Os demais suportam os três modos; respeitam a restrição de disciplina, como editar somente texto em `revisao-copy` ou somente AGENTS.md em `agents`.
+`auditoria-engenharia`, `auditoria-seguranca`, `auditoria-ux`, `auditoria-resiliencia`, `auditoria-privacidade` e `revisao-codigo` suportam apenas auditoria e proposta. Segurança é análise estática, sem exploração ativa. Os demais suportam os três modos; respeitam a restrição de disciplina, como editar somente texto em `revisao-copy` ou somente AGENTS.md em `agents`.
 
 ## Catálogo
 
@@ -111,6 +115,9 @@ Autorizações já dadas valem durante a execução; não há pausa obrigatória
 | `auditoria-engenharia` | Qualidade e riscos com evidências e contraexemplos | Auditoria |
 | `auditoria-seguranca` | Controles, privacidade, deploy e modelagem de abuso | Auditoria |
 | `auditoria-ux` | Interface pelas 20 leis de UX, com acessibilidade à parte | Auditoria |
+| `auditoria-resiliencia` | Perda de dados e ações duplicadas em interrupções (pagamento, upload, sessão, retorno) | Auditoria |
+| `auditoria-privacidade` | LGPD: dados pessoais, documentos, base legal, direitos do titular; não substitui parecer jurídico | Auditoria |
+| `revisao-codigo` | Bugs, falhas de segurança e casos não tratados num trecho delimitado | Auditoria |
 | `revisao-copy` | Texto, preservando significado, idioma, placeholders e lógica | Implementação |
 | `refatoracao-faseada` | Lotes verificáveis e reversão localizada | Implementação |
 | `seo` | Identidade, palavras-chave, conteúdo, indexação e busca local | Auditoria |

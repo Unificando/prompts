@@ -21,7 +21,7 @@ Se o pedido for apenas diagnóstico, não converta achados em autorização para
 
 ## Disciplinas disponíveis
 
-- Diagnóstico de engenharia/segurança quando necessário; relatórios anteriores só valem após verificar evidências e estado do código.
+- Diagnóstico de engenharia/segurança quando necessário; auditoria-resiliencia, auditoria-privacidade e revisao-codigo quando o objetivo for interrupções/perda de dados, LGPD ou defeitos num alvo delimitado. Execute cada auditoria em fase própria, não juntas: o relatório fica raso; relatórios anteriores só valem após verificar evidências e estado do código.
 - frontend/backend/fullstack: escolha camada e módulos pertinentes, evitando duplicação. refatoracao-faseada é alternativa para trabalho amplo, não obrigação adicional.
 - testes: prepare proteção do comportamento antes/junto das correções arriscadas; execute depois. Não adie todos os testes para o fim.
 - E2E: setup-e2e se faltar runner; auditoria-testid se faltarem seletores estáveis; testes-e2e para jornadas elegíveis; ci-e2e quando integração CI estiver no escopo. Ausência de CI não impede propor sua criação se solicitada.

@@ -4,6 +4,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 
 ## [Não lançado]
 
+### Added
+
+- Prompts `auditoria-resiliencia` (interrupções e perda de dados), `auditoria-privacidade` (LGPD, não substitui parecer jurídico) e `revisao-codigo` (bugs, segurança e casos não tratados por escopo). Suportam auditoria e proposta.
+- Módulo `uploads` (upload seguro de arquivos) em `backend` (2.1.0) e `fullstack` (2.1.0); `auditoria-seguranca` (2.1.0) passa a referenciá-lo e a `auditoria-privacidade`.
+
 ### Changed
 
 - README: introdução em linguagem simples, passo a passo inicial, tabela "Qual prompt eu uso?" e glossário; detalhes técnicos da CLI movidos para depois dos exemplos.
