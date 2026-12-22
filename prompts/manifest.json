@@ -59,7 +59,7 @@
     "file": "fullstack.md",
     "title": "Full-Stack (Next.js)",
     "description": "Fluxos Next.js entre UI e servidor: integração, segurança, performance, erros, framework e testes.",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "contractVersion": "2.1.0",
     "modes": [
       "auditoria",
@@ -110,6 +110,10 @@
       {
         "id": "uploads",
         "file": "modules/uploads.md"
+      },
+      {
+        "id": "dados-pessoais",
+        "file": "modules/dados-pessoais.md"
       }
     ]
   },
@@ -118,7 +122,7 @@
     "file": "backend.md",
     "title": "Backend (NestJS)",
     "description": "Backend NestJS por módulos: arquitetura, banco, segurança, performance, erros, testes e contratos.",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "contractVersion": "2.1.0",
     "modes": [
       "auditoria",
@@ -173,6 +177,10 @@
       {
         "id": "uploads",
         "file": "modules/uploads.md"
+      },
+      {
+        "id": "dados-pessoais",
+        "file": "modules/dados-pessoais.md"
       }
     ]
   },

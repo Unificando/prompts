@@ -14,3 +14,5 @@ Mapeie todos os pontos que recebem, processam, armazenam e entregam arquivos. A 
 8. Varredura de malware: avalie se é necessária ao risco e onde roda; ausência de antivírus não é achado por si só.
 
 Limites numéricos devem ser configuráveis; proponha valores e justifique, sem inventar números como fato. Prefira bibliotecas mantidas à validação artesanal. Teste só em ambiente local, com arquivos inofensivos que comprovem a proteção; não use arquivos realmente maliciosos. Em monorepo, concentre regras e limites numa lib compartilhada, sem expor ao cliente segredos ou código exclusivo de servidor.
+
+Em IMPLEMENTAÇÃO, corrija neste módulo somente os itens que o usuário aprovou. Sem aprovação no pedido, entregue o diagnóstico e a correção proposta para cada item e pergunte quais aplicar. Os demais módulos selecionados mantêm as próprias regras.

@@ -35,6 +35,7 @@ Se a cópia automática falhar, o texto aparece na tela para você copiar à mã
 | Saber se o usuário perde dados ou paga duas vezes quando algo interrompe o uso | `auditoria-resiliencia` |
 | Saber se estou adequado à LGPD (privacidade) | `auditoria-privacidade` |
 | Achar bugs num arquivo ou funcionalidade específica | `revisao-codigo` |
+| Proteger dados de clientes no código (auditar e corrigir o que eu aprovar) | `backend` ou `fullstack` com `--module dados-pessoais` |
 | Checar se o upload de arquivos é seguro | `backend` ou `fullstack` com `--module uploads` |
 | Melhorar a tela (visual, acessibilidade, velocidade) | `frontend` |
 | Melhorar o servidor, banco de dados e APIs | `backend` |
@@ -132,6 +133,7 @@ Autorizações já dadas valem durante a execução; não há pausa obrigatória
 
 ```bash
 node bin/cli.js get backend --module banco,contratos-api --mode proposta
+node bin/cli.js get fullstack --module dados-pessoais --mode auditoria
 node bin/cli.js get frontend --module acessibilidade --scope "src/Checkout.tsx"
 ```
 

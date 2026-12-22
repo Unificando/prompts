@@ -18,6 +18,7 @@ Identifique stack, versão, convenções, alvo e comandos disponíveis. Apresent
 - [framework](modules/framework.md)
 - [observabilidade-testes](modules/observabilidade-testes.md)
 - [uploads](modules/uploads.md)
+- [dados-pessoais](modules/dados-pessoais.md)
 
 {{MODULES}}
 
