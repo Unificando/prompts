@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 
 ## [Não lançado]
 
+## [2.4.1] - 2026-12-22
+
+### Changed
+
+- README reorganizado por tópicos; detalhes de SEO e documentação movidos para `docs/`, agora incluída no pacote.
+
 ## [2.4.0] - 2026-12-22
 
 ### Added

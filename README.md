@@ -27,30 +27,127 @@ Se a cópia automática falhar, o texto aparece na tela para você copiar à mã
 
 ## Qual prompt eu uso?
 
-| Eu quero... | Use |
-| --- | --- |
-| Saber se meu site/app é seguro | `auditoria-seguranca` |
-| Saber se o código está bem feito e onde estão os riscos | `auditoria-engenharia` |
-| Saber se a interface é fácil de usar | `auditoria-ux` |
-| Saber se o usuário perde dados ou paga duas vezes quando algo interrompe o uso | `auditoria-resiliencia` |
-| Saber se estou adequado à LGPD (privacidade) | `auditoria-privacidade` |
-| Achar bugs num arquivo ou funcionalidade específica | `revisao-codigo` |
-| Proteger dados de clientes no código (auditar e corrigir o que eu aprovar) | `backend` ou `fullstack` com `--module dados-pessoais` |
-| Checar se o upload de arquivos é seguro | `backend` ou `fullstack` com `--module uploads` |
-| Melhorar a tela (visual, acessibilidade, velocidade) | `frontend` |
-| Melhorar o servidor, banco de dados e APIs | `backend` |
-| Melhorar uma funcionalidade que passa pelos dois lados | `fullstack` |
-| Criar testes para o que já existe | `testes` |
-| Testar o app como um usuário real, do começo ao fim | `setup-e2e`, depois `testes-e2e` |
-| Fazer o Google encontrar meu site | `seo` |
-| Ser citado corretamente por ChatGPT, Gemini e similares | `seo-llm` |
-| Documentar o projeto (pasta `docs/`) | `documentacao` |
-| Ensinar a IA a trabalhar no meu projeto (arquivo `AGENTS.md`) | `agents` |
-| Corrigir só o texto (erros, tom), sem tocar na lógica | `revisao-copy` |
-| Reorganizar código grande aos poucos, sem quebrar | `refatoracao-faseada` |
-| Não sei por onde começar | `pipeline` (escolhe os prompts pelo seu objetivo) |
+Escolha o tópico:
 
-A tabela completa, com o que cada um entrega, está em [Catálogo](#catálogo).
+- [Segurança e privacidade](#segurança-e-privacidade)
+- [Qualidade e revisão](#qualidade-e-revisão)
+- [Front-end e interface](#front-end-e-interface)
+- [Back-end e full-stack](#back-end-e-full-stack)
+- [Testes](#testes)
+- [SEO](#seo)
+- [Documentação e orquestração](#documentação-e-orquestração)
+
+Comece por `auditoria` ou `proposta`, que não alteram nada. A coluna "Modo padrão" mostra o que acontece sem `--mode`.
+
+## Segurança e privacidade
+
+Para saber se o app e os dados dos clientes estão protegidos.
+
+| Eu quero... | Use | Modo padrão |
+| --- | --- | --- |
+| Saber se meu site/app é seguro, incluindo deploy | `auditoria-seguranca` | Auditoria |
+| Saber se estou adequado à LGPD (não substitui parecer jurídico) | `auditoria-privacidade` | Auditoria |
+| Proteger dados de clientes no código, corrigindo só o que eu aprovar | `backend` ou `fullstack` com `--module dados-pessoais` | Implementação |
+| Checar se o upload de arquivos é seguro, corrigindo só o que eu aprovar | `backend` ou `fullstack` com `--module uploads` | Implementação |
+
+```bash
+npx @unificando/prompts get fullstack --module dados-pessoais --mode auditoria --copy
+```
+
+As auditorias de segurança são análise estática, sem exploração ativa. `backend` e `fullstack` alteram código por padrão: use `--mode auditoria` para só diagnosticar.
+
+## Qualidade e revisão
+
+Para achar bugs, riscos e dívidas no código que já existe.
+
+| Eu quero... | Use | Modo padrão |
+| --- | --- | --- |
+| Saber se o código está bem feito e onde estão os riscos | `auditoria-engenharia` | Auditoria |
+| Achar bugs num arquivo ou funcionalidade específica | `revisao-codigo` | Auditoria |
+| Saber se o usuário perde dados ou paga duas vezes quando algo interrompe o uso | `auditoria-resiliencia` | Auditoria |
+| Reorganizar código grande aos poucos, sem quebrar | `refatoracao-faseada` | Implementação |
+
+```bash
+npx @unificando/prompts get revisao-codigo --mode proposta --scope "src/checkout" --copy
+```
+
+## Front-end e interface
+
+Para o que o usuário vê e usa.
+
+| Eu quero... | Use | Modo padrão |
+| --- | --- | --- |
+| Melhorar a tela: limpeza, arquitetura, performance, erros, framework e acessibilidade (React/Next.js) | `frontend` | Implementação |
+| Saber se a interface é fácil de usar (20 leis de UX) | `auditoria-ux` | Auditoria |
+| Corrigir só o texto (erros, tom), sem tocar na lógica | `revisao-copy` | Implementação |
+
+```bash
+npx @unificando/prompts get frontend --mode proposta --module performance --scope "src/Cart.tsx" --copy
+```
+
+## Back-end e full-stack
+
+Para servidor, banco, APIs e funcionalidades que atravessam as duas camadas.
+
+| Eu quero... | Use | Modo padrão |
+| --- | --- | --- |
+| Melhorar o servidor, banco de dados e APIs (NestJS) | `backend` | Implementação |
+| Melhorar uma funcionalidade que passa pelos dois lados (Next.js) | `fullstack` | Implementação |
+
+```bash
+npx @unificando/prompts get backend --module banco,contratos-api --mode proposta --copy
+```
+
+`frontend`, `backend` e `fullstack` têm um núcleo curto e módulos. Sem `--module`, entram todos os módulos da disciplina, e o agente aplica só os pertinentes; escolher módulos reduz o texto. Veja os disponíveis com `list`.
+
+## Testes
+
+Do teste de comportamento ao CI.
+
+| Eu quero... | Use | Modo padrão |
+| --- | --- | --- |
+| Criar testes para o que já existe | `testes` | Implementação |
+| Preparar a base E2E com um teste de fumaça | `setup-e2e` | Implementação |
+| Criar seletores estáveis para os testes | `auditoria-testid` | Implementação |
+| Testar o app como um usuário real, do começo ao fim | `testes-e2e` | Implementação |
+| Rodar os testes E2E no CI | `ci-e2e` | Proposta |
+
+```bash
+npx @unificando/prompts get setup-e2e --copy
+```
+
+Para E2E, comece por `setup-e2e` e siga com `testes-e2e`.
+
+## SEO
+
+Para buscadores e respostas de IA. Rode `seo` primeiro e reaproveite as evidências em `seo-llm`.
+
+| Eu quero... | Use | Modo padrão |
+| --- | --- | --- |
+| Fazer o Google encontrar meu site | `seo` | Auditoria |
+| Ser citado corretamente por ChatGPT, Gemini e similares | `seo-llm` | Auditoria |
+
+```bash
+npx @unificando/prompts get seo --copy
+```
+
+Não há garantia de ranking ou citação. Foco, limite de páginas e registro factual estão em [docs/seo.md](docs/seo.md).
+
+## Documentação e orquestração
+
+Para documentar o projeto, orientar a IA e combinar prompts.
+
+| Eu quero... | Use | Modo padrão |
+| --- | --- | --- |
+| Documentar o projeto (pasta `docs/`) | `documentacao` | Implementação |
+| Ensinar a IA a trabalhar no meu projeto (arquivo `AGENTS.md`) | `agents` | Implementação |
+| Não sei por onde começar | `pipeline` | Implementação |
+
+```bash
+npx @unificando/prompts get documentacao --mode proposta --copy
+```
+
+Alcance, documentos gerados e regras de preservação estão em [docs/documentacao.md](docs/documentacao.md). O `pipeline` escolhe os prompts pelo objetivo, sem executar a biblioteca inteira; detalhes em [Pipeline e retomada](#pipeline-e-retomada).
 
 ## Palavras que aparecem por aqui
 
@@ -62,32 +159,6 @@ A tabela completa, com o que cada um entrega, está em [Catálogo](#catálogo).
 - **Contrato comum**: regras que valem para todos os prompts, como "não invente, mostre a evidência" e "não faça commit sem eu pedir".
 - **E2E** (ponta a ponta): teste que abre o app de verdade e simula um usuário.
 - **SEO**: otimização para aparecer em buscadores.
-
-## Exemplos de uso
-
-Comece sempre pelo modo mais seguro: `auditoria` ou `proposta` não alteram nada no seu projeto.
-
-```bash
-npx @unificando/prompts get frontend --mode proposta --module performance --scope "src/Cart.tsx" --copy
-npx @unificando/prompts inspect frontend
-```
-
-Para testar alterações deste repositório antes de publicar:
-
-```bash
-node bin/cli.js list
-node bin/cli.js get frontend --module limpeza,performance --mode implementacao
-node bin/cli.js get seo-llm --mode proposta --scope "identidade da página inicial"
-node bin/cli.js validate
-```
-
-## Detalhes técnicos da CLI
-
-`get` entrega contrato comum, disciplina e módulos selecionados em um único texto. `--copy` copia esse mesmo conteúdo; se o clipboard falhar, o texto é impresso para cópia manual. `--scope` descreve o alvo, não verifica sua existência: o agente confirma isso no projeto de destino. A CLI compõe instruções; ela não executa o trabalho do agente.
-
-`list` informa módulos e modos padrão. `inspect <id>` entrega JSON com versão do pacote/prompt/contrato, modos, entradas, saídas, dependências e SHA-256 da definição completa. Esse hash inclui metadados e conteúdo de contrato/módulos; registre também opções selecionadas quando precisar reproduzir uma execução.
-
-A CLI rejeita opções, modos e módulos desconhecidos, seleções duplicadas e argumentos sem valor. Use IDs de módulos separados por vírgula, sem espaços. Modo aceita português com ou sem acento.
 
 ## Modos (quanto a IA pode mexer)
 
@@ -101,83 +172,24 @@ Autorizações já dadas valem durante a execução; não há pausa obrigatória
 
 `auditoria-engenharia`, `auditoria-seguranca`, `auditoria-ux`, `auditoria-resiliencia`, `auditoria-privacidade` e `revisao-codigo` suportam apenas auditoria e proposta. Segurança é análise estática, sem exploração ativa. Os demais suportam os três modos; respeitam a restrição de disciplina, como editar somente texto em `revisao-copy` ou somente AGENTS.md em `agents`.
 
-## Catálogo
+## Detalhes técnicos da CLI
 
-| ID | Escopo | Padrão |
-| --- | --- | --- |
-| `frontend` | UI, limpeza, arquitetura, performance, erros, framework, acessibilidade | Implementação |
-| `backend` | NestJS, banco, segurança, performance, erros, testes e contratos | Implementação |
-| `fullstack` | Integração entre UI/servidor, segurança, performance, erros e testes | Implementação |
-| `testes` | Comportamentos, reconciliação, risco e alvo único | Implementação |
-| `setup-e2e` | Base E2E mínima com smoke test executado | Implementação |
-| `auditoria-testid` | Seletores estáveis no alvo; data-testid quando necessário | Implementação |
-| `testes-e2e` | Jornadas relevantes, isolamento e falhas aplicáveis | Implementação |
-| `ci-e2e` | Pipeline CI revisável; implementação local opcional | Proposta |
-| `auditoria-engenharia` | Qualidade e riscos com evidências e contraexemplos | Auditoria |
-| `auditoria-seguranca` | Controles, privacidade, deploy e modelagem de abuso | Auditoria |
-| `auditoria-ux` | Interface pelas 20 leis de UX, com acessibilidade à parte | Auditoria |
-| `auditoria-resiliencia` | Perda de dados e ações duplicadas em interrupções (pagamento, upload, sessão, retorno) | Auditoria |
-| `auditoria-privacidade` | LGPD: dados pessoais, documentos, base legal, direitos do titular; não substitui parecer jurídico | Auditoria |
-| `revisao-codigo` | Bugs, falhas de segurança e casos não tratados num trecho delimitado | Auditoria |
-| `revisao-copy` | Texto, preservando significado, idioma, placeholders e lógica | Implementação |
-| `refatoracao-faseada` | Lotes verificáveis e reversão localizada | Implementação |
-| `seo` | Identidade, palavras-chave, conteúdo, indexação e busca local | Auditoria |
-| `seo-llm` | Identificação correta e conteúdo citável em respostas de IA | Auditoria |
-| `documentacao` | Documentos técnicos em docs/, com evidências e atualização incremental | Implementação |
-| `agents` | Criação ou reconciliação factual de AGENTS.md | Implementação |
-| `pipeline` | Orquestração por objetivo, com versões e estado verificável | Implementação |
+`get` entrega contrato comum, disciplina e módulos selecionados em um único texto. `--copy` copia esse mesmo conteúdo; se o clipboard falhar, o texto é impresso para cópia manual. `--scope` descreve o alvo, não verifica sua existência: o agente confirma isso no projeto de destino. A CLI compõe instruções; ela não executa o trabalho do agente.
 
-## Módulos e escopo
+`list` informa módulos e modos padrão. `inspect <id>` entrega JSON com versão do pacote/prompt/contrato, modos, entradas, saídas, dependências e SHA-256 da definição completa. Esse hash inclui metadados e conteúdo de contrato/módulos; registre também opções selecionadas quando precisar reproduzir uma execução.
 
-`frontend`, `backend` e `fullstack` têm núcleo curto e módulos compartilhados. Sem `--module`, `get` inclui todos os módulos daquela disciplina; o agente deve aplicar somente os pertinentes. A seleção explícita reduz o texto recebido.
+A CLI rejeita opções, modos e módulos desconhecidos, seleções duplicadas e argumentos sem valor. Use IDs de módulos separados por vírgula, sem espaços. Modo aceita português com ou sem acento.
+
+Para testar alterações deste repositório antes de publicar:
 
 ```bash
-node bin/cli.js get backend --module banco,contratos-api --mode proposta
-node bin/cli.js get fullstack --module dados-pessoais --mode auditoria
-node bin/cli.js get frontend --module acessibilidade --scope "src/Checkout.tsx"
+node bin/cli.js list
+node bin/cli.js get frontend --module limpeza,performance --mode implementacao
+node bin/cli.js get seo-llm --mode proposta --scope "identidade da página inicial"
+node bin/cli.js validate
 ```
 
-O modo arquivo único vale também para testes e relatórios: examine dependências necessárias, mas preserve arquivos e seções fora do alvo. O usuário pode delimitar isso no pedido mesmo sem `--scope`.
-
-## SEO e respostas de IA
-
-SEO é tratado pelos prompts dedicados, separadamente do frontend. Execute `seo` e reutilize suas evidências em `seo-llm`. Ambos aceitam no briefing:
-
-- Foco: `completo`, `identidade`, `local`, `indexacao` ou `conteudo`.
-- Limite de páginas prioritárias: três por padrão, ajustável ao pedido.
-- Registro factual compartilhado: `seo-facts.md`, com fonte, data, estado e páginas consumidoras.
-- Critérios de conclusão por página e separação entre diagnóstico, proposta, implementação verificada e bloqueio.
-
-Exemplo de pedido após colar o prompt:
-
-```text
-Modo: PROPOSTA
-Foco: local
-Páginas prioritárias: 2
-Projeto: [caminho]
-Objetivo: atender buscas por serviço + cidade.
-Use apenas serviços e credenciais confirmados no projeto.
-```
-
-As melhorias não garantem ranking, indexação ou recomendação por IA. Uma consulta isolada não comprova causa técnica. Resultados de busca exigem observação real e acompanhamento.
-
-## Documentação técnica do projeto
-
-Use `documentacao` para gerar/reconciliar `docs/` no projeto de destino:
-
-```bash
-node bin/cli.js get documentacao --mode implementacao --scope completo --copy
-node bin/cli.js get documentacao --mode implementacao --scope incremental --copy
-node bin/cli.js get documentacao --mode proposta --scope "documento:API.md" --copy
-```
-
-Cole a saída no agente que está trabalhando no projeto a documentar. O modo controla se há escrita; o alcance controla quais documentos serão tratados. Sem alcance, o prompt usa completo se docs/ não existir e incremental se existir. A CLI fornece o prompt; quem lê o projeto e gera os arquivos é o agente.
-
-O catálogo inicial, extensível e sem limite fixo de documentos, contempla ARCHITECTURE.md, DEVELOPMENT.md, SECURITY.md e, conforme recursos existentes, API.md, DATABASE.md, BUSINESS_RULES.md, USER_STORIES.md, CRON.md, DESIGN_SYSTEM.md, MCP.md e DEPLOYMENT.md. Inclui índices e documentação de componentes, hooks, services e utils quando justificados. O agente também identifica assuntos que mereçam documentos próprios, como INTEGRATIONS.md, OBSERVABILITY.md, EVENTS.md ou TESTING.md, sempre com evidências e sem duplicar conteúdo existente.
-
-A escrita fica em docs/. O manifesto acompanha fontes e baseline por documento, incluindo mudanças locais e arquivos novos. Conteúdo manual é preservado; recurso removido não causa exclusão automática de documentação. Em documento único, índices/manifesto ficam apenas propostos, salvo autorização para atualizá-los também.
-
-`documentacao` descreve o sistema; `agents` cria um guia de trabalho autossuficiente, com comandos, limites, critérios de validação e decisões contextualizadas. O guia referencia documentação existente e prompts complementares por situação, sem exigir uma auditoria completa ou acesso à biblioteca para tarefas comuns. Use ambos quando precisar dessas duas entregas, sem duplicar responsabilidades.
+O modo arquivo único vale também para testes e relatórios: o agente examina as dependências necessárias, mas preserva arquivos e seções fora do alvo. Dá para delimitar isso no pedido, mesmo sem `--scope`.
 
 ## Pipeline e retomada
 
@@ -212,8 +224,6 @@ node bin/evals.js check /tmp/prompt-eval-results.json
 ## Migração da biblioteca 1.x
 
 IDs, `list`, `get <id>` e `--copy` continuam disponíveis. A saída de `get` passa a ser composta e inclui metadados; não é uma cópia byte a byte do arquivo fonte. Os três prompts maiores agora têm módulos. Foram removidos gates repetitivos e regras absolutas sem contexto; `ci-e2e` permite implementação local quando explicitamente escolhida. Scripts que dependiam de títulos internos ou toleravam opções desconhecidas devem ser atualizados.
-
-A versão 2.4.0 deste checkout está preparada localmente; a publicação é uma ação separada.
 
 ## Instalação alternativa
 
