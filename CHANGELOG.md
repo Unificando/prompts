@@ -4,6 +4,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 
 ## [Não lançado]
 
+## [2.4.0] - 2026-12-22
+
 ### Added
 
 - Módulo `dados-pessoais` (19 princípios de proteção de dados de clientes; em implementação, corrige só o que for aprovado) em `backend` (2.2.0) e `fullstack` (2.2.0).
